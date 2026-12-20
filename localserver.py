@@ -1,4 +1,4 @@
-"""Restricted local research viewer. Never bind to a non-loopback address."""
+"""Serve the study form and both prediction models on the loopback interface."""
 import json, os, math, sys
 from pathlib import Path
 from starlette.applications import Starlette

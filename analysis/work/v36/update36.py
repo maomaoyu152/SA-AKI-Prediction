@@ -1,12 +1,18 @@
-"""V3.6 calibration and screening boundaries. All choices set before new runs; earlier V3.5 results known.
-Follow registered V3.5 periods; use frozen M3direct. Cr not visible = no qualifying same admission result
-from admission to ICU+6, using both chart and store clocks. Audit pre-ICU historical data and delayed results.
-Separate the 3069 originally scored patients from the 1422 to 1062 offset-update simulation.
-Report all, visible, absent, stage1, known0. Fixed policy thresholds .05/.10/.15, audit additional burden
-of review all unscored vs score all, no review when unscored comparator. At fixed 20% total review slots
-contrast highest 20%, visible only, all unscored first; if tied distribute proportionally.
-Assess fixed offset global; DO NOT retune on late or latest. Two-sample patient bootstrap refits offset
-in update only, checks prior V3.5 seed, pairwise differences for fixed strategies, 2000 draws.
+"""Assess calibration and review policies for the fixed M3direct model.
+
+This analysis uses the time periods defined in the V3.5 plan. Its design
+followed review of the V3.5 results. The original evaluation covers 3,069
+patients. A separate simulation fits a calibration intercept on 1,422
+patients and evaluates it in 1,062 later patients. The model stays fixed.
+
+A creatinine result is visible if both sampling and entry occurred by ICU
+hour six during this admission. The audit distinguishes historical tests,
+delayed reports, missing results and early AKI stage. At thresholds of 5%,
+10% and 15%, the policies differ in how they handle patients without a
+visible result. At 20% capacity they compare ranking all scores, ranking
+visible cases alone and reviewing unscored cases first. Ties share slots
+proportionally. The two-sample patient bootstrap uses 2,000 draws, refits
+the intercept only in the update sample and compares policies in pairs.
 """
 from pathlib import Path
 import os

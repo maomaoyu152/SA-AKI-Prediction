@@ -1,4 +1,7 @@
-"""Small authorized held-out replay. No row data or identifiers are printed/written."""
+"""Compare ten stored evaluation predictions with individual scores.
+
+Only the maximum absolute errors are reported for the tree, GRU and per-seed predictions.
+"""
 from pathlib import Path
 from copy import deepcopy
 import sys

@@ -59,6 +59,6 @@ np.savez_compressed(P/'seq.npz',rid=d.rid.to_numpy(),x=x,counts=cnt,first=first,
 assert np.array_equal(d.groupby('era').size().loc[['dev','test']], [4922,3069])
 assert d.loc[d.era=='test','y'].sum()==273 and d.loc[d.era=='dev','y'].sum()==293
 print('extracted',x.shape,len(list(fold33.jobs(d))),len(audit),audit.n.sum())
-# Local rebuild: source funnel for new report, without V3.3 overlap comparator.
+# The S9c flow table excludes the V3.3 overlap comparison.
 import shutil
 shutil.copyfile(r/'tables/funnel.csv',S/'funnel.csv')

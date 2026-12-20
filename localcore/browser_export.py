@@ -1,7 +1,6 @@
-"""Pack the two frozen research estimators as private UTF-8 JSON for offline use.
+"""Write the original study parameters to a private JSON file for browser inference.
 
-Usage: python localcore/browser_export.py OUTPUT
-Choose a new file in a restricted, non-repository directory. Never publish it.
+The destination must be a new file outside the source and repository directories.
 """
 import base64
 import hashlib

@@ -1,7 +1,7 @@
-"""Run the revision analysis in an isolated, authorized workspace.
+"""Run the severe AKI study from the repository root.
 
-No argument performs source checks only. The --run flag opts into a complete
-re-extraction and model training. The --plot flag renders a prior run only.
+The default command checks source files and figure mappings. Use --run to
+extract the cohort and fit the models or --plot to render a completed run.
 """
 from pathlib import Path
 import argparse
@@ -15,8 +15,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent
 CODE = ROOT / "analysis"
 PLOT = ROOT / "figures" / "render.py"
-# Historical order, one fresh Python interpreter per step. Some imported
-# research modules construct their datasets or change directory at import.
+# Each step runs in a fresh interpreter because imports can create data or change directories.
 EXTRACT = ["code/extract.py", "code/eligibility.py"]
 STEPS = [
     "v331/orders.py", "v331/prep.py", "v331/stopcheck.py",

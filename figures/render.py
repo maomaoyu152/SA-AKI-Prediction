@@ -1,7 +1,8 @@
-"""脓毒症相关重度急性肾损伤研究 | 从随附的汇总数据绘制正文图和补图。
-将本程序与“汇总数据”放在同一文件夹中直接运行，生成PNG、PDF和TIFF三种格式。
-TIFF采用600 dpi、白底RGB、LZW无损压缩，文件保存在研究图件下的“TIFF”文件夹。
-本程序只读取汇总数据，不读取患者级记录。
+"""根据 36 张汇总表绘制 8 幅正文图和 10 幅补图。
+
+在仓库根目录运行 reproduce.py --plot --workspace <工作区>。
+入口脚本将汇总表放入 plot/汇总数据，在 plot/output 中写入 PNG 和 PDF，
+并在其 TIFF 子目录中保存 600 dpi、白底 RGB、LZW 无损压缩的 TIFF 文件。
 """
 import sys
 from pathlib import Path
@@ -110,7 +111,7 @@ from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 import pandas as pd
 
-# 保留原图西文、数字及数学符号的字体，只有缺少的中文字形使用中文字体。
+# 西文字体缺少的汉字由中文字体补足。
 import os
 if os.name=='nt':
     for _fn in ('msyh.ttc','msyhbd.ttc','simsun.ttc','simhei.ttf'):
@@ -149,7 +150,7 @@ from PIL import Image, features as 图像功能
 TIFF_DPI = 600
 
 def 保存TIFF(fig, out, stem):
-    """从与PNG相同的图形对象按印刷分辨率绘制，沿用原图物理尺寸。"""
+    """以 PNG 的画布尺寸按印刷分辨率导出 TIFF。"""
     target = out / "TIFF"
     target.mkdir(exist_ok=True)
     path = target / (stem + ".tiff")
@@ -531,8 +532,8 @@ def panel(no,titles,wide=12.0,ht=8.0):
         ax.text(-.105,1.045,l,transform=ax.transAxes,fontsize=18,weight='bold',va='bottom')
         for e in ax.spines.values():e.set_color('#777777')
     return fig,axes
-# 以原稿英文版实际导出的位置为准。记录的是每个坐标区在画布上的左、下、宽、高比例。
-# 原来的自动排版会因中英文标签的长度不同而改变图框位置，故分别保留两种文件的图框。
+# 依次记录坐标区左边距、下边距、宽和高占画布的比例。
+# PNG 和 PDF 各用一组固定坐标，避免标签宽度影响布局。
 原图位置 = {
     '图08 主模型保形预测': {
         '.png': [[0.056184948145814, 0.572269422743056, 0.431901902780753, 0.363302977157053], [0.557264763885914, 0.572269422743056, 0.431901902780753, 0.363302977157053], [0.056184948145814, 0.072186516655816, 0.431901902780753, 0.363302977157053], [0.557264763885914, 0.072186516655816, 0.431901902780753, 0.363302977157053]],
@@ -663,7 +664,7 @@ def strict(r,out):
         lo,hi=axis.get_ylim();axis.set_ylim(lo-(hi-lo)*.34,hi)
         axis.set_ylabel(['AUROC（95% 置信区间）','平均精确率（95% 置信区间）','AUROC 差值（95% 置信区间）','Brier 评分差值（95% 置信区间）'][i]);key(axis,loc='lower center',ncol=2 if i<2 else 1,fontsize=8)
     finish(f,out,'FigS03_Strict_refits')
-# 按原表指标代码匹配，两幅热图及横条图沿用原排序。
+# 两幅热图和横条图按汇总表中的指标代码对齐。
 变量名={'v_HR':'心率','v_SBP':'收缩压','v_DBP':'舒张压','v_MAP':'平均动脉压','v_RR':'呼吸频率',
       'v_SpO2':'血氧饱和度','v_Temp':'体温','l_WBC':'白细胞','l_RBC':'红细胞','l_PLT':'血小板',
       'l_Hb':'血红蛋白','l_RDW':'红细胞分布宽度','l_AG':'阴离子间隙','l_lactate':'乳酸','l_SCr':'血肌酐',
@@ -806,7 +807,7 @@ def main():
         raise RuntimeError("当前 Pillow 不支持 TIFF 的 LZW 压缩，请安装带 libtiff 的 Pillow。")
     root=BASE/'汇总数据' 
     if not root.is_dir():
-        raise FileNotFoundError('请先解压整个文件夹，并将“汇总数据”和程序保存在同一目录。')
+        raise FileNotFoundError('缺少“汇总数据”目录。请在仓库根目录运行 python -B -X utf8 reproduce.py --plot --workspace <已完成的工作区>。')
     dest=BASE/'研究图件'
     if len(sys.argv)==3 and sys.argv[1]=='--out':
         dest=Path(sys.argv[2]).resolve()

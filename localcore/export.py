@@ -1,7 +1,7 @@
-"""Package final estimator parameters only from an authorized local study work directory.
+"""Export LightGBM, GRU and fitted transformations to localcore/weights.
 
-Usage: python export.py PATH_TO_WORK
-Only weights and aggregate fitted transforms are written. Never publish weights/.
+Pass the work subdirectory of a completed, access-controlled run.
+Keep the fitted parameters in the same protected environment.
 """
 import ast
 import csv

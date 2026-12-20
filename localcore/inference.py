@@ -1,8 +1,7 @@
-"""Research-only, local, one-person inference. No raw database access or logging.
+"""Compute both study scores from six hourly intervals for one patient.
 
-Inputs must be prepared using the same study inclusion and availability rules.
-The network uses the 29 preprocessed hourly values at each of six hours, not
-an irregular series of unfiltered source records. See the input contract.
+The caller applies the cohort and timing rules in 输入约定.md before
+supplying the 29 measurements per interval and the baseline and renal data.
 """
 from functools import lru_cache
 from pathlib import Path
