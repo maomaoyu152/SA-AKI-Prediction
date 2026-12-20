@@ -84,9 +84,13 @@ The renderer produces eight main and ten supplemental figures as PNG, PDF and 60
 Source checks validate file structure and syntax. The local numerical checks run during the data-dependent stages, with evidence bound to that run. The full pipeline has not been independently rerun from an empty workspace for this source release. Reproduction of the reported estimates requires the authorized source releases and a completed analysis.
 
 
-## Interactive results
+## Interactive prediction
 
-[Open the bilingual study website](https://earlypredictionmodel.shinyapps.io/sepsis-aki/). The four files in publicsite contain the user interface, summary estimates and three deliberately fictional examples. The examples illustrate model outputs for fixed inputs. They are not clinical records. The public interface has no endpoint for scoring new individuals. In a Python 3.12 environment, run the following commands.
+[Open the bilingual calculator](https://earlypredictionmodel.shinyapps.io/sepsis-aki/). Enter baseline characteristics, kidney measurements and the hourly observations available at ICU hour six. A blank CSV template is available for the hourly values. See the [input definitions](localcore/输入约定.md). LightGBM and GRU estimates are shown side by side.
+
+The public app contains the interface, inference code and aggregate study results. To calculate a risk, select the authorized study model JSON once per session. Model verification and inference run in an isolated browser frame with network connections disabled. The form does not send the file or entries to Shiny. The [PhysioNet guidelines](https://physionet.org/news/post/mimic-derived-datasets-models/) cover both derived data and trained models. No model download is hosted here. Use only in an authorized research environment.
+
+Use Python 3.12 to run the same web page locally.
 
 ~~~shell
 python -m pip install -r publicsite/requirements.txt
@@ -103,4 +107,6 @@ python localcore/export.py WORK
 python localserver.py
 ~~~
 
-Open http://127.0.0.1:8176/ locally. The optional comparison script localcore/check.py needs pandas and pyarrow in addition to the listed packages. To recompute site statistics from authorized outputs run python buildsite.py WORK/plus36/tables. Inspect the summaries and example inputs before any distribution. Do not include model files, patient records or prediction rows in any public bundle.
+Open http://127.0.0.1:8178/ locally. The optional comparison script localcore/check.py needs pandas and pyarrow in addition to the listed packages. To recompute site statistics from authorized outputs run python buildsite.py WORK/plus36/tables. Inspect the summaries before any distribution. Do not include model files, patient records or prediction rows in any public bundle.
+
+To package the original study parameters inside an authorized environment, run `python localcore/browser_export.py PATH_OUTSIDE_REPOSITORY.json`. Use a new path in a restricted directory. The exporter checks both original artifacts. The public form accepts only the exact study release by SHA-256. Independently retrained models can differ. Evaluate those with the local Python service after checking preprocessing and parameter compatibility.

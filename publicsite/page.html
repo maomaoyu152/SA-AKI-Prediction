@@ -103,13 +103,42 @@ body{background:#fafaf7!important}
 @media(min-width:801px) and (max-width:960px){#lab .hero{grid-template-columns:minmax(0,1fr) 33%;gap:4%}#lab .timeplot{font-size:12px}#lab h1{font-size:30px}#lab .intro p{font-size:14px}}
 @media(max-width:760px){#lab nav{display:flex;flex-wrap:wrap;overflow:visible;gap:0 18px}#lab nav button{font-size:13px;padding:8px 0}#lab .hero{padding:18px 0}#lab .cols{display:flex;flex-direction:column}#lab aside{display:contents}#lab aside h2{background:#f0f3f0;margin:0;padding:10px 14px 6px;font-size:15px}#lab .choice{padding:9px 12px;background:#f0f3f0}#lab .choice.on{background:#104b4c}#lab .ref{order:3;background:#f0f3f0;padding:14px;margin:0}#lab .ref b{display:block}#lab .readings{width:100%}#lab .timekeys span{white-space:nowrap}#lab .timekeys span:last-child{padding-left:24px}#lab .metric b{font-size:14px}#lab:lang(zh) nav{gap:0;justify-content:space-between}#lab:lang(zh) nav button{font-size:clamp(12px,3.35vw,14px)}}
 @media(max-width:600px){#lab:lang(en) nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4px}#lab:lang(en) nav button{font-size:12px;white-space:normal}#lab:lang(zh) h1{font-size:clamp(21px,5.9vw,26px)}#lab .timeplot{font-size:11.5px}}
+#lab .calculator{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,30%);gap:27px;align-items:start;margin-bottom:26px}
+#lab .entrybody{min-width:0}#lab .entry,#lab .scorebox{border-top:2px solid var(--ink);background:white;padding:19px 21px 22px;margin-bottom:19px}
+#lab .entry h2 em{font:italic 21px Georgia,serif;color:var(--teal);margin-right:12px}
+#lab .entry sup{color:#944419;top:-.15em}
+#lab .formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px}
+#lab .formgrid label{display:flex;align-items:baseline;flex-wrap:wrap;line-height:1.5;align-content:space-between;font-size:13px;color:var(--sub)}
+#lab .formgrid input,#lab .formgrid select{height:38px;margin-top:5px;color:var(--ink);font:15px "Segoe UI","Microsoft YaHei",sans-serif}
+#lab .scorebox{position:sticky;top:14px;min-width:0;background:#edf3f1;border-color:var(--teal)}
+#lab .scorebox .score{font-size:clamp(29px,2.5vw,36px)}#lab .scorebox .results{gap:10px;grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+#lab .scorebox .primary{width:100%;margin-top:18px}#lab .scorebox .small{margin-top:12px}
+#lab .pickfile{display:inline-block;cursor:pointer;position:relative;border:1px solid #8ca9a1;padding:7px 13px;border-radius:4px;background:white;color:var(--teal);font-weight:600}
+#lab .pickfile input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+#lab .pickfile:focus-within{outline:3px solid #268477;outline-offset:2px}
+#lab .ready{color:#006b56;font-weight:600}#lab .err{font-size:14px;overflow-wrap:anywhere}
+#lab .entry .scroll{margin-bottom:12px}
+#lab .entry td,#lab .entry th{padding:4px 3px;text-align:center}
+#lab .entry td:first-child,#lab .entry th:first-child{position:sticky;left:0;background:#f5f8f7;text-align:left;padding-left:6px}
+#lab .entry td:first-child{white-space:normal;min-width:103px;max-width:146px;font-size:13px}
+#lab .entry td small{font-size:11px}
+#lab .entry td input{min-width:59px;text-align:center;appearance:textfield;padding:6px 2px}
+#lab .entry td input::-webkit-inner-spin-button{appearance:none}
+#lab .endtools{display:flex;gap:14px;margin-bottom:18px}
+#lab .entry h3{font-size:14px;margin:15px 0 0;color:#124851}
+#lab .entry p{font-size:14px}
+#lab summary{list-style:revert}
+@media(max-width:1030px){#lab .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#lab .calculator{gap:16px}#lab .scorebox,#lab .entry{padding:16px}}
+@media(max-width:800px){#lab .calculator{display:flex;flex-direction:column;gap:0}#lab .scorebox{order:-1;position:static;width:100%}#lab .entrybody{width:100%}#lab .scorebox .primary{margin-top:10px}#lab .scorebox .small{margin-top:7px}#lab .entry td:first-child{min-width:88px}#lab .formgrid{gap:11px}#lab .formgrid label{font-size:12px}#lab .entry .scroll{max-height:70vh}#lab .entry .scroll th{position:sticky;top:0;z-index:1}#lab .entry .scroll th:first-child{z-index:2}}
+
+
 </style>
 <div id="lab"><header><div class="wrap"><div class="flex bar"><div class="brand"><svg aria-hidden="true" width="39" height="38" viewBox="0 0 41 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 18C20 12 18 5 12 5S2 12 2 21C2 33 11 38 16 32C20 27 13 25 14 21C14 20 16 19 17 18Z M24 18C21 12 23 5 29 5S39 12 39 21C39 33 30 38 25 32C21 27 28 25 27 21C27 20 25 19 24 18Z"/><path d="M14 20Q19 19 19 26V36M27 20Q22 19 22 26V36M8 12Q5 16 6 23M33 12Q36 16 35 23" stroke-width="1.4"/></svg><span>Sepsis <em>&amp;</em> AKI</span></div><div class="label" id="tagline"></div><button id="switchlang"></button></div><nav id="tabs"></nav></div></header><main class="wrap" id="mainstudy"></main><div class="wrap footer" id="footerinfo"></div></div>
 <script>
 (()=>{
 const D=DATA_JSON,local=LOCAL_MODE;
 const q=s=>document.getElementById(s);
-let zh=local || /^zh/i.test(navigator.language),tab=local?5:0,which=1,cap=20,th=10,field='coverage',curve='roc';
+let zh=local || /^zh/i.test(navigator.language),tab=0,cap=20,th=10,field='coverage',curve='roc';
 const t=(en,cn)=>zh?cn:en,nf=x=>Number(x).toLocaleString('en-US'),pc=x=>(100*x).toFixed(1)+'%';
 const modelNames=()=>({Direct:'LightGBM',GRU:t('Decay GRU','衰减 GRU'),Ridge:t('Ridge logistic','岭回归'),RCS:t('Spline ridge','样条岭回归')});
 const keys=['Direct','GRU','Ridge','RCS'];
@@ -123,22 +152,6 @@ const bar=(name,width,val,color='#056f66')=>'<div class="barline"><div>'+name+'<
 const scores=x=>'<div class="results">'+['lightgbm','gru'].map((key,i)=>'<div class="metric"><b>'+modelNames()[keys[i]]+'</b><div class="score">'+x[key].toFixed(2)+'<span>%</span></div></div>').join('')+'</div>';
 function timeline(){
  return '<div class="timeplot" aria-label="'+t('Hours from ICU admission','入 ICU 后时间')+'"><div class="timekeys"><b>0 h</b><b>6 h</b><b>24 h</b></div><div class="ruler"><i></i></div><div class="timekeys"><span>'+t('Measurements','采集指标')+'</span><span>'+t('Outcome window','观察重度 AKI 发生情况')+'</span></div></div>'
-}
-function casePage(){
- const l=t(['Stable creatinine','Rising creatinine','Creatinine unavailable'],['肌酐平稳','肌酐升高','肌酐尚未回报']),s=D.cases[which],v=s.inputs,hs=v.hourly;
- const title='<div class="hero">'+intro(t('Severe acute kidney injury in sepsis','脓毒症患者重度急性肾损伤预测'),t('At ICU hour 6, both models estimate the risk of severe AKI over the next 18 hours.','根据入 ICU 后 6 小时内的临床资料，预测随后 18 小时内首次记录重度 AKI 的风险。'))+timeline()+'</div>';
- let aside='<aside><h2>'+t('Simulated cases','模拟病例')+'</h2>'+D.cases.map((b,i)=>btn('c'+i,'<em>0'+(i+1)+'</em><span><strong>'+l[i]+'</strong><small>'+b.inputs.static.age+t(' years · ',' 岁 · ')+(b.inputs.static.male?t('Male','男'):t('Female','女'))+' · MAP '+b.inputs.hourly[0].v_MAP+' mmHg</small></span><i aria-hidden="true">›</i>',which===i,'choice')).join('')+'<div class="ref"><b>'+t('Temporal validation','时间验证集')+'</b>'+t('Severe AKI occurred in 273 of 3,069 patients (8.90%). Mean predicted risk was 6.68% for LightGBM and 7.21% for the GRU.','3,069 人中有 273 人发生重度 AKI（8.90%）。LightGBM 和 GRU 的平均预测风险分别为 6.68% 和 7.21%。')+'</div></aside>';
- const renal=v.renal;
- const rows=['l_SCr','v_HR','v_MAP'].map(k=>[names()[dyn.indexOf(k)]+' <small>('+units[dyn.indexOf(k)]+')</small>',...hs.map(h=>h[k]??'—')]);
- const inputs=t(['Diabetes','Hypertension','Heart failure','Chronic kidney disease','Cirrhosis'],['糖尿病','高血压','心力衰竭','慢性肾脏病','肝硬化']);
- const history=['dm','ht','hf','ckd','cirrhosis'].map((k,i)=>[inputs[i],v.static[k]?t('Yes','有'):t('No','无')]);
- const extra=[['BMI',v.static.bmi+' kg/m²'],...history,[t('Latest creatinine (mg/dL)','最近一次肌酐（mg/dL）'),renal.last??'—'],[t('Change from prior 48 h minimum (mg/dL)','较此前 48 小时最低值变化（mg/dL）'),renal.change??'—'],[t('Samples in 48 h','48 小时内采样次数'),renal.n48],[t('Hours since last sample','距最后一次采样（h）'),renal.lag??'—'],[t('Stage 1 AKI at hour 6','第 6 小时已知 AKI 1 期'),renal.visible1?t('Yes','是'):t('No','否')]];
- const hours=[1,2,3,4,5,6].map(i=>i+' h');
- let details='<section class="readings"><div class="flex"><h2>'+t('Predicted risk of severe AKI','重度 AKI 预测风险')+'</h2><div class="subline">'+t('Baseline creatinine','参考肌酐')+' <b>'+renal.base+' mg/dL</b></div></div><div aria-live="polite">'+scores(s.scores)+'</div>'+
- (which===2?note(t('Among 242 patients with no creatinine result by hour 6, 8.68% developed severe AKI. Both models underestimated risk in this subgroup.','验证集中有 242 人在第 6 小时仍无本次住院肌酐结果，重度 AKI 发生率为 8.68%。两模型均低估了该组风险。')):'')+
- '<div class="spark"><h3>'+t('First six hours in the ICU','入 ICU 后 6 小时内的测量值')+'</h3>'+table([t('Measurement','指标'),...hours],rows)+hint(t('Each column shows the last available value for the hour. A dash indicates a missing result.','每小时取当时已回报的末次结果。“—”表示缺测。'))+'</div>'+
- '<details><summary>'+t('Full case details','病例详细资料')+'</summary>'+table([t('History and kidney function','病史及肾功能'),t('Value','结果')],extra)+table([t('Measurement','指标'),...hours],dyn.map((k,i)=>[names()[i]+' '+units[i],...hs.map(h=>h[k]??'—')]))+'</details></section>';
- return title+'<div class="cols">'+aside+details+'</div>';
 }
 function review(){
 const total=D.Direct.cap[cap][0], n=modelNames();
@@ -164,20 +177,21 @@ let h=names().map((f,i)=>'<tr><td>'+f+'</td>'+a[i].map(v=>'<td style="background
 return intro(t('GRU time series analysis','GRU 时序分析'),t('29 variables recorded hourly over six hours. Training used ten random seeds.','将 29 项指标按小时汇总为 6 个时段，用 10 个随机种子分别训练。'))+pair(panel(t('Share of absolute attribution','各类输入对预测的贡献'),[44.2,5.6,50.2].map((x,i)=>bar(t(['Hourly inputs','Static inputs','Renal features'],['逐时输入','静态资料','第二阶段肾功能指标'])[i],x,x+'%')).join('')+hint(t('Missingness, time gaps and measurement counts account for 65.1% of hourly attribution. Of 8,640 patients, 510 had creatinine results in at least two hourly intervals.','缺失标记、测量间隔及次数占逐时输入归因的 65.1%。全队列 8,640 人中，510 人在至少两个时段有肌酐结果。'))),panel(t('Effect of time order on AUROC','时间顺序与 AUROC'),para(t('AUROC with chronological inputs minus AUROC after retraining with shuffled hours','按原顺序训练与打乱时段后重训的 AUROC 之差'))+'<div class="stat">0.00290</div><div>95% CI −0.00008 – 0.00626</div>'+hint(t('The confidence interval includes zero. Across ten seeds, AUROC averaged 0.86259 (SD 0.00129) with fixed second-stage parameters.','差值的置信区间包含 0。固定第二阶段参数后，10 次训练的平均 AUROC 为 0.86259，标准差为 0.00129。'))))+panel(t('Hourly measurements','逐时测量与归因'),'<div class="group">'+btn('coverage',t('Data availability','测量覆盖率'),field==='coverage')+btn('ig',t('Integrated gradients','积分梯度'),field==='ig')+'</div>'+para(field==='coverage'?t('Darker cells indicate a larger share of the 8,640 patients with a result in that hour.','颜色越深，表示全队列 8,640 人中该小时有测量结果的患者比例越高。'):t('Temporal validation (3,069). Mean absolute attribution per variable and hour.','时间验证集 3,069 人。各变量逐时平均绝对归因。'))+'<div class="scroll"><table><thead><tr><th>'+t('Variable','变量')+'</th>'+[1,2,3,4,5,6].map(i=>'<th>'+i+' h</th>').join('')+'</tr></thead><tbody>'+h+'</tbody></table></div>')
 }
 function about(){
-return intro(t('Study design and access','研究设计与资料获取'),t('Single-centre retrospective study · MIMIC-IV 3.1 and MIMIC-IV-ED 2.2','单中心回顾性研究 · MIMIC-IV 3.1 和 MIMIC-IV-ED 2.2'))+panel(t('Cohort selection','患者筛选'),'<div class="steps">'+['94,458','15,424','9,756','8,640','609'].map((x,i)=>'<div><b>'+x+'</b>'+t(['ICU stays','Timed infection and dysfunction criteria','First eligible patients','Outcome assessable','Severe AKI events'],['ICU 入住记录','符合感染与器官功能时序的记录','首次符合条件患者','结局可判定患者','重度 AKI 事件'])[i]+'</div>').join('')+'</div>'+para(t('Adults aged 18–89 with sepsis still in ICU at hour 6. Pre-index AKI and severe AKI or kidney replacement therapy by prediction time were excluded. Each patient contributed one eligible stay.','纳入 18～89 岁、入 ICU 满 6 小时仍在科的脓毒症患者，每人取首次符合条件的 ICU 住院记录。排除脓毒症判定时点前已发生 AKI，或预测时已发生重度 AKI、已接受肾脏替代治疗的患者。'))+para(t('The outcome was first documented severe AKI based on creatinine with acute change or kidney replacement therapy after hour 6 until hour 24, death or discharge, whichever came first. Urine output was explored separately.','入 ICU 满 6 小时后开始观察，随访至第 24 小时、死亡或出院，以最先发生者为准。主要结局为首次记录的重度 AKI，依据肌酐分期及急性变化或肾脏替代治疗判定。尿量标准用于敏感性分析。')))+pair(panel(t('Study cohorts and validation','队列划分与验证'),para(t('The development cohort included 4,922 patients and the temporal validation cohort 3,069. The 649 patients with uncertain admission eras contributed to full-cohort analyses.','开发集 4,922 人，时间验证集 3,069 人。另有 649 人无法确定入院年代，仅计入全队列分析。'))+para(t('Validation used retrospective data from the same hospital. At 90% nominal coverage, conformal prediction sets covered 88.82% of outcomes for LightGBM and 88.04% for the GRU.','验证采用同一家医院的回顾性数据。保形预测的名义覆盖率为 90% 时，LightGBM 和 GRU 的实际覆盖率分别为 88.82% 和 88.04%。'))),panel(t('Access to source data','获取源数据库'),para(t('PhysioNet grants access to credentialed users who sign the data use agreement.','在 PhysioNet 完成资质认证并签署数据使用协议后可访问源数据库。'))+'<div class="data"><a href="https://physionet.org/content/mimiciv/3.1/">MIMIC-IV 3.1 ↗</a><a href="https://physionet.org/content/mimic-iv-ed/2.2/">MIMIC-IV-ED 2.2 ↗</a></div>'));
+return intro(t('Study design and access','研究设计与资料获取'),t('Single-centre retrospective study · MIMIC-IV 3.1 and MIMIC-IV-ED 2.2','单中心回顾性研究 · MIMIC-IV 3.1 和 MIMIC-IV-ED 2.2'))+panel(t('Cohort selection','患者筛选'),'<div class="steps">'+['94,458','15,424','9,756','8,640','609'].map((x,i)=>'<div><b>'+x+'</b>'+t(['ICU stays','Timed infection and dysfunction criteria','First eligible patients','Outcome assessable','Severe AKI events'],['ICU 入住记录','符合感染与器官功能时序的记录','首次符合条件患者','结局可判定患者','重度 AKI 事件'])[i]+'</div>').join('')+'</div>'+para(t('Adults aged 18–89 with sepsis still in ICU at hour 6. Pre-index AKI and severe AKI or kidney replacement therapy by prediction time were excluded. Each patient contributed one eligible stay.','纳入 18～89 岁、入 ICU 满 6 小时仍在科的脓毒症患者，每人取首次符合条件的 ICU 住院记录。排除脓毒症判定时点前已发生 AKI，或预测时已发生重度 AKI、已接受肾脏替代治疗的患者。'))+para(t('The outcome was first documented severe AKI based on creatinine with acute change or kidney replacement therapy after hour 6 until hour 24, death or discharge, whichever came first. Urine output was explored separately.','入 ICU 满 6 小时后开始观察，随访至第 24 小时、死亡或出院，以最先发生者为准。主要结局为首次记录的重度 AKI，依据肌酐分期及急性变化或肾脏替代治疗判定。尿量标准用于敏感性分析。')))+pair(panel(t('Study cohorts and validation','队列划分与验证'),para(t('The development cohort included 4,922 patients and the temporal validation cohort 3,069. The 649 patients with uncertain admission eras contributed to full-cohort analyses.','开发集 4,922 人，时间验证集 3,069 人。另有 649 人无法确定入院年代，仅计入全队列分析。'))+para(t('Validation used retrospective data from the same hospital. At 90% nominal coverage, conformal prediction sets covered 88.82% of outcomes for LightGBM and 88.04% for the GRU.','验证采用同一家医院的回顾性数据。保形预测的名义覆盖率为 90% 时，LightGBM 和 GRU 的实际覆盖率分别为 88.82% 和 88.04%。'))),panel(t('Access to source data','获取源数据库'),para(t('PhysioNet grants access to credentialed users who sign the data use agreement.','在 PhysioNet 完成资质认证并签署数据使用协议后可访问源数据库。'))+'<div class="data"><a target="_blank" rel="noopener noreferrer" href="https://github.com/maomaoyu152/SA-AKI-Prediction">GitHub ↗</a><a target="_blank" rel="noopener noreferrer" href="https://physionet.org/content/mimiciv/3.1/">MIMIC-IV 3.1 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://physionet.org/content/mimic-iv-ed/2.2/">MIMIC-IV-ED 2.2 ↗</a></div>'));
 }
 function draw(){
+window.keepScoring();
 document.documentElement.lang=zh?'zh-CN':'en';
 q('tagline').textContent=local?t('Local model','本机预测'):t('MIMIC-IV 3.1','MIMIC-IV 3.1');
 q('switchlang').textContent=zh?'English':'简体中文';
-const tabs=t(['Cases','Review simulation','Models','GRU analysis','Study & data','Local prediction'],['模拟病例','复核模拟','模型比较','GRU 分析','研究与数据','本地预测']);
-q('tabs').innerHTML=(local?[5,0,1,2,3,4]:[0,1,2,3,4]).map(i=>btn('t'+i,tabs[i],tab===i)).join('');
-q('mainstudy').innerHTML=[casePage,review,models,sequence,about,()=>window.scoring({t,q,dyn,names,units,panel,note,para,table,intro,hint,scores,D})][tab]();
+const tabs=t(['Prediction','Review simulation','Models','GRU analysis','Study & data'],['风险预测','复核模拟','模型比较','GRU 分析','研究与数据']);
+q('tabs').innerHTML=tabs.map((label,i)=>btn('t'+i,label,tab===i)).join('');
+q('mainstudy').innerHTML=[()=>window.scoring({local,t,q,dyn,names,units,panel,note,para,table,intro,hint,scores,timeline}),review,models,sequence,about][tab]();
 if(tab===1){threshold();q('thr').oninput=e=>{th=Number(e.target.value);threshold()}}
-q('footerinfo').textContent=t('Research use only. Not for clinical decisions.','仅供科研，不用于临床决策。');
+q('footerinfo').textContent=tab===0?'':t('Research use only. Not for clinical decisions.','仅供科研，不用于临床决策。');
 }
 q('lab').addEventListener('click',e=>{let a=e.target.closest('[data-sel]');if(!a)return;const x=a.dataset.sel;
-if(x==='ig'||x==='coverage')field=x;else if(x==='roc'||x==='cal')curve=x;else if(x[0]==='c')which=+x.slice(1);else if(x[0]==='t')tab=+x.slice(1);else if(x[0]==='a')cap=+x.slice(1);draw();if(x[0]==='t')q('tabs').querySelector('.on').scrollIntoView({block:'nearest',inline:'nearest'})});
+if(x==='ig'||x==='coverage')field=x;else if(x==='roc'||x==='cal')curve=x;else if(x[0]==='t')tab=+x.slice(1);else if(x[0]==='a')cap=+x.slice(1);draw();if(x[0]==='t')q('tabs').querySelector('.on').scrollIntoView({block:'nearest',inline:'nearest'})});
 q('switchlang').onclick=()=>{zh=!zh;draw()};
 draw();
 })();
