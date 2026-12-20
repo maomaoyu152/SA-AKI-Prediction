@@ -110,8 +110,10 @@ window.scoring=({local,t,q,dyn,names,units,panel,note,para,table,intro,hint,scor
        if(version===loadId&&tag===generation)status();e.target.value='';
     };
     f.addEventListener('invalid',e=>{const section=e.target.closest('details');if(section)section.open=true},true);
-    f.onsubmit=async event=>{
+    // Run without native submission in the network-isolated calculator.
+    async function calculate(event){
        event.preventDefault();invalidate();const now=ticket;
+       if(!f.reportValidity())return;
        if(!local&&!predictor){msg.textContent=waiting;q('modelFile').focus();q('scoremsg').scrollIntoView({block:'nearest'});return}
        const x=data();
        try{
@@ -127,6 +129,12 @@ window.scoring=({local,t,q,dyn,names,units,panel,note,para,table,intro,hint,scor
           if(ticket!==now||tag!==generation)return;
           savedScore=p;display();result.scrollIntoView({block:'nearest'});
        }catch(err){if(ticket===now&&tag===generation)msg.textContent=err.message;msg.scrollIntoView({block:'nearest'});}
+    }
+    f.onsubmit=calculate;
+    q('calculateEnd').onclick=calculate;
+    q('calculateSide').onclick=calculate;
+    f.onkeydown=e=>{
+       if(e.key==='Enter'&&!e.isComposing&&e.target.type==='number')calculate(e);
     };
  }
  queueMicrotask(connect);
@@ -142,10 +150,10 @@ window.scoring=({local,t,q,dyn,names,units,panel,note,para,table,intro,hint,scor
  '<h3>'+t('Vital signs','生命体征')+'</h3>'+grid('h',[0,1,2,3,4,5,6])+'<details open><summary>'+t('Laboratory results','实验室指标')+'</summary>'+grid('h',labs)+'</details>'+
  '<details><summary>'+t('Repeated measurements within an hour','同一小时内多次测量')+'</summary>'+hint(t('Blank counts default to one for a measured value and zero otherwise. For changes across hours, specify the first reading if the first available hour has multiple readings.','次数留空时，有值按一次、无值按零次。若首个有记录的小时测量多次，且跨小时有记录，请分别补充对应首值。'))+
  '<div class="formgrid">'+firstKeys.map(k=>num('first'+k,t('First ','首次')+names()[dyn.indexOf(k)]+' '+units[dyn.indexOf(k)])).join('')+'</div>'+grid('c',dyn.map((_,i)=>i))+'</details>')+
- '<div class="endtools"><button type="submit" class="primary">'+t('Calculate risk','计算风险')+'</button><button type="button" id="clear">'+t('Clear entries','清空指标')+'</button></div></form></div>'+
+ '<div class="endtools"><button type="button" id="calculateEnd" class="primary">'+t('Calculate risk','计算风险')+'</button><button type="button" id="clear">'+t('Clear entries','清空指标')+'</button></div></form></div>'+
  '<section class="scorebox"><h2>'+t('Predicted risk','重度 AKI 预测风险')+'</h2>'+
  (local?'<span class="ready" id="readystate"></span>':model)+
- '<div id="outcome" aria-live="polite"></div><div id="scoremsg" class="err" role="alert"></div><button class="primary" type="submit" form="localform">'+t('Calculate risk','计算风险')+'</button>'+
+ '<div id="outcome" aria-live="polite"></div><div id="scoremsg" class="err" role="alert"></div><button class="primary" type="button" id="calculateSide">'+t('Calculate risk','计算风险')+'</button>'+
  hint(t('LightGBM and decay GRU. Research use only. Enter de-identified values.','LightGBM 与衰减 GRU。仅供科研，请填写去标识化数值。'))+'</section></div>';
 };
 })();
