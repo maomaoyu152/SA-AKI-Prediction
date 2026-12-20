@@ -1,0 +1,4 @@
+# Medication patterns read by v331 via AST.
+NAMES='cef|ceph|cillin|penicillin|piperacil|tazobactam|meropenem|imipenem|ertapenem|doripenem|vancomycin|daptomycin|linezolid|clindamycin|metronidazole|flagyl|aztreonam|tobramycin|amikacin|gentamicin|doxycycline|tigecycline|tetracycline|azithromycin|clarithromycin|erythromycin|floxacin|sulfamethoxazole|trimethoprim|bactrim|zosyn|unasyn|augmentin|keflex|rocephin|nafcillin|rifampin|rifampicin|colistin|polymyxin|minocycline|an[cz]ef|cipro|levaquin|invanz|vancocin'
+BAD='topical|cream|ophth|otic |ointment|lock |eye |ear |allergy|inhal|vaginal|irrigation|oral rinse|mouthwash|cefoxitin skin|test dose|beads|gel |cement|vanco.*(oral|po |capsule)'
+BAD2='enema|opht|lock|oint|desensitiz|polymyxin-bacitracin|1%|2%|otic|ear drop|eye drop|nebul|citrate|gel|flush|paste|lotion|mouth|vancocin|nasal|topical|cream|ophth|tobra.*drop'
